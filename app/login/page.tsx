@@ -34,46 +34,69 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="mx-auto flex min-h-screen max-w-md items-center px-6">
-      <div className="w-full rounded-lg border border-zinc-200 bg-white p-6 shadow-sm">
-        <h1 className="mb-5 text-2xl font-semibold">Connexion</h1>
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <label htmlFor="email" className="mb-1 block text-sm font-medium">
-              Email
-            </label>
-            <input
-              id="email"
-              name="email"
-              type="email"
-              required
-              className="w-full rounded-md border border-zinc-300 px-3 py-2 text-sm outline-none focus:border-zinc-500"
-            />
+    <main className="flex min-h-screen">
+      {/* Left panel — gradient */}
+      <div className="gradient-bg hidden w-1/2 flex-col items-center justify-center gap-4 px-12 text-white lg:flex">
+        <h2 className="text-4xl font-extrabold tracking-tight">Bienvenue</h2>
+        <p className="max-w-sm text-center text-white/80">
+          Connectez-vous pour accéder au tableau de bord et gérer vos étudiants.
+        </p>
+      </div>
+
+      {/* Right panel — form */}
+      <div className="flex w-full items-center justify-center px-6 lg:w-1/2">
+        <div className="w-full max-w-md">
+          <div className="mb-8 text-center lg:text-left">
+            <h1 className="text-3xl font-extrabold gradient-text">Connexion</h1>
+            <p className="mt-1 text-sm text-slate-500">Entrez vos identifiants pour continuer</p>
           </div>
+          <form onSubmit={handleSubmit} className="space-y-5">
+            <div>
+              <label htmlFor="email" className="mb-1.5 block text-sm font-semibold text-slate-700">
+                Adresse email
+              </label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                required
+                placeholder="admin@example.com"
+                className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm shadow-sm transition"
+              />
+            </div>
 
-          <div>
-            <label htmlFor="password" className="mb-1 block text-sm font-medium">
-              Mot de passe
-            </label>
-            <input
-              id="password"
-              name="password"
-              type="password"
-              required
-              className="w-full rounded-md border border-zinc-300 px-3 py-2 text-sm outline-none focus:border-zinc-500"
-            />
-          </div>
+            <div>
+              <label htmlFor="password" className="mb-1.5 block text-sm font-semibold text-slate-700">
+                Mot de passe
+              </label>
+              <input
+                id="password"
+                name="password"
+                type="password"
+                required
+                placeholder="••••••••"
+                className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm shadow-sm transition"
+              />
+            </div>
 
-          {error ? <p className="text-sm text-red-600">{error}</p> : null}
+            {error ? (
+              <div className="flex items-center gap-2 rounded-lg bg-red-50 px-4 py-2.5 text-sm text-red-700">
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v2m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                {error}
+              </div>
+            ) : null}
 
-          <button
-            type="submit"
-            disabled={isLoading}
-            className="w-full rounded-md bg-black px-4 py-2 text-sm font-medium text-white hover:bg-zinc-800 disabled:opacity-60"
-          >
-            {isLoading ? "Connexion..." : "Se connecter"}
-          </button>
-        </form>
+            <button
+              type="submit"
+              disabled={isLoading}
+              className="btn-primary w-full rounded-xl px-4 py-3 text-sm font-semibold shadow-lg disabled:opacity-60"
+            >
+              {isLoading ? "Connexion en cours..." : "Se connecter"}
+            </button>
+          </form>
+        </div>
       </div>
     </main>
   );
